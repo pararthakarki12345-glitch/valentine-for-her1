@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Be My Valentine?</title>
 
-<!-- EmailJS -->
-<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-
 <!-- Confetti Library -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
@@ -32,6 +29,7 @@
         margin-top: 40px;
         position: relative;
         z-index: 2;
+        height: 200px;
     }
 
     button {
@@ -41,7 +39,7 @@
         border-radius: 10px;
         cursor: pointer;
         position: absolute;
-        transition: all 0.3s ease;
+        transition: all 0.2s ease;
     }
 
     #yesBtn {
@@ -91,56 +89,42 @@
 
 <div id="message">YAY!! I love you so much ❤️🥰</div>
 
-<!-- Romantic Music -->
-<audio id="romanticMusic" src="romantic.mp3"></audio>
+<!-- 🎵 Romantic Music (will loop continuously) -->
+<audio id="romanticMusic" src="romantic.mp3.mp3" loop></audio>
 
 <script>
-/* ---------------- EMAILJS INIT ---------------- */
-(function(){
-    emailjs.init("fPiCm3Srhr3xcHjbQ"); // ← EmailJS Puclic Key
-})();
-
 const yesBtn = document.getElementById("yesBtn");
 const noBtn = document.getElementById("noBtn");
 const message = document.getElementById("message");
 const music = document.getElementById("romanticMusic");
 
-/* ---------------- NO BUTTON RUNS AWAY ---------------- */
+/* 😈 NO BUTTON RUNS AWAY */
 noBtn.addEventListener("mouseover", function() {
-    const x = Math.random() * (window.innerWidth - 100);
-    const y = Math.random() * (window.innerHeight - 100);
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 120);
     noBtn.style.left = x + "px";
     noBtn.style.top = y + "px";
 });
 
-/* ---------------- YES BUTTON CLICK ---------------- */
+/* 💖 YES BUTTON CLICK */
 yesBtn.addEventListener("click", function() {
 
-    // 🎵 Play music
+    // 🎵 Play romantic music continuously
     music.play();
 
-    // 🎉 Confetti Explosion
+    // 🎉 Confetti explosion
     confetti({
         particleCount: 200,
         spread: 120,
         origin: { y: 0.6 }
     });
 
-    // 💌 Send Email
-    emailjs.send("service_0m5uw3o", "service_0m5uw3o", {
-        to_email: "pararthakarki12345@gmail.com",
-        message: "She said YES! 💖🥰"
-    }).then(function(response) {
-        console.log("Email sent!", response.status);
-    }, function(error) {
-        console.log("Email failed...", error);
-    });
-
+    // Hide buttons and show message
     document.querySelector(".buttons").style.display = "none";
     message.style.display = "block";
 });
 
-/* ---------------- FLOATING HEARTS ---------------- */
+/* ❤️ FLOATING HEARTS */
 function createHeart() {
     const heart = document.createElement("div");
     heart.classList.add("heart");
@@ -156,7 +140,6 @@ function createHeart() {
 }
 
 setInterval(createHeart, 300);
-
 </script>
 
 </body>
